@@ -1,69 +1,100 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
-import { NavLink } from "@/components/ui/NavLink";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { MobileNav } from "@/components/site/MobileNav";
+import { getPrograms } from "@/lib/queries";
 
-export function Header() {
-  const t = useTranslations("nav");
+export type NavGroup = {
+  label: string;
+  items: { href: string; label: string; description?: string }[];
+};
 
-  // Every important page is one click away: no destination hides behind a
-  // vaguely-named menu. Only "About" is grouped, and its entries carry
-  // descriptions so the contents are visible without guessing.
-  const MAIN_NAV = [
-    { href: "/programs", label: t("programs") },
-    { href: "/jornadas", label: t("jornadas") },
-    { href: "/impact", label: t("impact") },
-    { href: "/stories", label: t("storiesBlog") },
-    { href: "/gallery", label: t("gallery") },
-    { href: "/events", label: t("events") },
+/**
+ * The site menu: four plain-language questions a visitor asks (Who are you?
+ * What do you do? Does it work? How can I help?) plus an always-visible
+ * Donate. Every page keeps a place under one of the four. Shared with the
+ * footer so the two never drift apart.
+ */
+export async function getNavGroups(): Promise<NavGroup[]> {
+  const [t, locale] = await Promise.all([getTranslations("nav"), getLocale()]);
+  const programs = await getPrograms(locale);
+  const flagship = programs.find((p) => p.category === "flagship");
+  const schoolHref = flagship?.slug ? `/programs/${flagship.slug}` : "/programs";
+
+  return [
+    {
+      label: t("aboutUs"),
+      items: [
+        { href: "/about", label: t("aboutOurStory"), description: t("aboutOurStoryDesc") },
+        { href: "/about/team", label: t("leadershipBoard"), description: t("teamDesc") },
+        { href: "/impact#reports", label: t("financials"), description: t("financialsDesc") },
+        { href: "/contact", label: t("contact"), description: t("contactDesc") },
+      ],
+    },
+    {
+      label: t("ourWork"),
+      items: [
+        { href: schoolHref, label: t("schoolOfHope"), description: t("schoolOfHopeDesc") },
+        { href: "/jornadas", label: t("jornadas"), description: t("jornadasDesc") },
+        { href: "/programs", label: t("allPrograms"), description: t("allProgramsDesc") },
+      ],
+    },
+    {
+      label: t("impactGroup"),
+      items: [
+        { href: "/impact", label: t("numbersReports"), description: t("numbersReportsDesc") },
+        { href: "/stories", label: t("storiesBlog"), description: t("storiesBlogDesc") },
+        { href: "/gallery", label: t("gallery"), description: t("galleryDesc") },
+      ],
+    },
+    {
+      label: t("getInvolved"),
+      items: [
+        { href: "/events", label: t("events"), description: t("eventsDesc") },
+        { href: "/contact", label: t("volunteer"), description: t("volunteerDesc") },
+        { href: "/contact", label: t("partner"), description: t("partnerDesc") },
+        { href: "/#newsletter", label: t("newsletter"), description: t("newsletterDesc") },
+      ],
+    },
   ];
-  const ABOUT_MENU = [
-    { href: "/about", label: t("aboutOurStory"), description: t("aboutOurStoryDesc") },
-    { href: "/about/team", label: t("team"), description: t("teamDesc") },
-    { href: "/contact", label: t("contact"), description: t("contactDesc") },
-  ];
+}
+
+export async function Header() {
+  const [t, groups] = await Promise.all([getTranslations("nav"), getNavGroups()]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-sm">
-      <div className="relative flex w-full items-center justify-between gap-6 px-5 py-4 sm:px-8 min-[1440px]:px-12">
-        <Link href="/" className="flex items-center gap-3 leading-none">
-          <Image src="/brand/logo.png" alt="" width={212} height={180} priority className="h-12 w-auto" />
-          {/* Under 540px and between 1280-1439px the badge (which already reads "Hope For The Nations") stands alone;
-              the text stays in the DOM, visually hidden, so the link keeps its accessible name. */}
-          <span className="flex flex-col whitespace-nowrap max-[540px]:sr-only xl:max-[1439px]:sr-only">
-            <span className="font-serif text-[22px] font-bold tracking-wide text-ink">
-              Hope <span className="text-accent">For The Nations</span>
-            </span>
-            <span className="mt-1 text-xs tracking-[2.5px] text-label uppercase">{t("tagline")}</span>
+    <header className="sticky top-0 z-50 border-b border-border-softer bg-white/95 backdrop-blur-sm">
+      <div className="relative mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-5 py-3.5 sm:px-8 min-[1440px]:px-12">
+        <Link href="/" className="flex shrink-0 items-center gap-3 leading-none">
+          <Image src="/brand/logo.png" alt="" width={212} height={180} priority className="h-11 w-auto" />
+          {/* Between 900 and 1099px the full menu needs the room, so the badge (which
+              already reads "Hope For The Nations") stands alone; the text stays in the
+              DOM, visually hidden, so the link keeps its accessible name. */}
+          <span className="flex flex-col whitespace-nowrap max-[400px]:sr-only min-[900px]:max-[1099px]:sr-only">
+            <span className="font-serif text-[20px] font-semibold text-royal">Hope for the Nations</span>
+            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[2px] text-royal-soft/80">{t("tagline")}</span>
           </span>
         </Link>
-        <nav aria-label={t("mainNavLabel")} className="hidden items-center gap-6 xl:flex">
-          <NavLink href="/">{t("home")}</NavLink>
-          {MAIN_NAV.map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.label}
-            </NavLink>
+
+        {/* Full menu stays visible down to 900px (most laptops and tablets in
+            landscape); below that it moves into the menu button. */}
+        <nav aria-label={t("mainNavLabel")} className="hidden items-center gap-6 min-[900px]:flex lg:gap-8">
+          {groups.map((g) => (
+            <NavDropdown key={g.label} label={g.label} items={g.items} />
           ))}
-          <NavDropdown label={t("aboutGroup")} items={ABOUT_MENU} />
         </nav>
-        <div className="flex items-center gap-4">
-          <div className="hidden xl:block">
+
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="hidden min-[900px]:block">
             <LocaleSwitcher />
           </div>
-          <Button href="/donate" variant="accent">
+          <Button href="/donate" variant="gold" shape="pill" size="sm" className="px-5">
             {t("donate")}
           </Button>
-          <MobileNav
-            menuLabel={t("menu")}
-            sections={[
-              { items: [{ href: "/", label: t("home") }, ...MAIN_NAV] },
-              { title: t("aboutGroup"), items: ABOUT_MENU },
-            ]}
-          />
+          <MobileNav menuLabel={t("menu")} sections={groups.map((g) => ({ title: g.label, items: g.items }))} />
         </div>
       </div>
     </header>

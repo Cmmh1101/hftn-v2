@@ -16,7 +16,16 @@ const ROTATE_MS = 10_000;
  * All verses are laid out in the same grid cell, so the banner never changes
  * height when it switches.
  */
-export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; backgroundPath?: string }) {
+export function VerseBanner({
+  verses,
+  backgroundPath,
+  tone = "dark",
+}: {
+  verses: VerseItem[];
+  backgroundPath?: string;
+  /** "light": centered royal-blue verse on white, no photo (home page redesign). */
+  tone?: "dark" | "light";
+}) {
   const t = useTranslations("verses");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -35,13 +44,14 @@ export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; b
 
   if (count === 0) return null;
   const go = (next: number) => setIndex((next + count) % count);
-  const bg = getPublicUrl(backgroundPath);
+  const light = tone === "light";
+  const bg = light ? null : getPublicUrl(backgroundPath);
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label={t("label")}
-      className="relative overflow-hidden bg-ink-dark text-white"
+      className={cn("relative overflow-hidden", light ? "bg-white text-royal" : "bg-ink-dark text-white")}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -51,9 +61,9 @@ export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; b
         // eslint-disable-next-line @next/next/no-img-element
         <img src={bg} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-40" />
       ) : null}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-dark/70 via-ink/55 to-ink-dark/80" />
-      <div className="relative mx-auto max-w-[900px] px-5 py-16 text-center sm:px-8 sm:py-24">
-        <div aria-hidden className="mb-4 font-serif text-5xl leading-none text-accent-strong">“</div>
+      {light ? null : <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-dark/70 via-ink/55 to-ink-dark/80" />}
+      <div className={cn("relative mx-auto max-w-[900px] px-5 text-center sm:px-8", light ? "py-14 sm:py-20" : "py-16 sm:py-24")}>
+        {light ? null : <div aria-hidden className="mb-4 font-serif text-5xl leading-none text-accent-strong">“</div>}
         <div className="grid">
           {verses.map((v, i) => (
             <figure
@@ -65,10 +75,10 @@ export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; b
               )}
             >
               <blockquote className="font-serif text-xl font-medium italic leading-relaxed sm:text-2xl lg:text-[28px] lg:leading-[1.5]">
-                {v.text}
+                {light ? <>“{v.text}”</> : v.text}
               </blockquote>
-              <figcaption className="mt-5 text-[15px] font-bold uppercase tracking-[2px] text-accent-strong">
-                — {v.reference}
+              <figcaption className={cn("mt-5 text-[13px] font-bold uppercase tracking-[2px]", light ? "text-royal-soft" : "text-accent-strong")}>
+                {light ? v.reference : <>— {v.reference}</>}
               </figcaption>
             </figure>
           ))}
@@ -80,7 +90,7 @@ export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; b
               type="button"
               onClick={() => go(index - 1)}
               aria-label={t("previous")}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-2xl text-white/80 hover:bg-white/10 hover:text-white"
+              className={cn("flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-2xl", light ? "text-royal/70 hover:bg-sky-soft hover:text-royal" : "text-white/80 hover:bg-white/10 hover:text-white")}
             >
               ‹
             </button>
@@ -93,14 +103,14 @@ export function VerseBanner({ verses, backgroundPath }: { verses: VerseItem[]; b
                 aria-current={i === index}
                 className="flex h-11 w-6 cursor-pointer items-center justify-center"
               >
-                <span className={cn("h-2.5 rounded-full transition-all", i === index ? "w-6 bg-accent-strong" : "w-2.5 bg-white/40")} />
+                <span className={cn("h-2.5 rounded-full transition-all", i === index ? (light ? "w-6 bg-gold" : "w-6 bg-accent-strong") : light ? "w-2.5 bg-royal/25" : "w-2.5 bg-white/40")} />
               </button>
             ))}
             <button
               type="button"
               onClick={() => go(index + 1)}
               aria-label={t("next")}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-2xl text-white/80 hover:bg-white/10 hover:text-white"
+              className={cn("flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-2xl", light ? "text-royal/70 hover:bg-sky-soft hover:text-royal" : "text-white/80 hover:bg-white/10 hover:text-white")}
             >
               ›
             </button>

@@ -38,6 +38,11 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   letter_501c3_path: null,
   hero_photo_path: null,
   home_video_url: null,
+  stats_as_of: null,
+  ein: null,
+  mailing_address: null,
+  contact_email: null,
+  contact_phone: null,
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {

@@ -26,7 +26,7 @@ export function MobileNav({ sections, menuLabel }: { sections: Section[]; menuLa
   }, [open]);
 
   return (
-    <div className="xl:hidden">
+    <div className="min-[900px]:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -36,15 +36,15 @@ export function MobileNav({ sections, menuLabel }: { sections: Section[]; menuLa
         onClick={() => setOpen((o) => !o)}
         className="flex h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px]"
       >
-        <span className={cn("h-0.5 w-5 bg-ink transition-transform", open && "translate-y-[7px] rotate-45")} />
-        <span className={cn("h-0.5 w-5 bg-ink transition-opacity", open && "opacity-0")} />
-        <span className={cn("h-0.5 w-5 bg-ink transition-transform", open && "-translate-y-[7px] -rotate-45")} />
+        <span className={cn("h-0.5 w-5 bg-royal transition-transform", open && "translate-y-[7px] rotate-45")} />
+        <span className={cn("h-0.5 w-5 bg-royal transition-opacity", open && "opacity-0")} />
+        <span className={cn("h-0.5 w-5 bg-royal transition-transform", open && "-translate-y-[7px] -rotate-45")} />
       </button>
 
       {open ? (
         <div
           id={panelId}
-          className="dropdown-panel absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-bg px-5 pb-6 pt-3 shadow-lg"
+          className="dropdown-panel absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-white px-5 pb-6 pt-3 shadow-lg"
         >
           <nav aria-label={menuLabel}>
             {sections.map((section, i) => (
@@ -56,7 +56,7 @@ export function MobileNav({ sections, menuLabel }: { sections: Section[]; menuLa
                 ) : null}
                 <ul>
                   {section.items.map((item) => (
-                    <li key={item.href}>
+                    <li key={item.label}>
                       <NavLink href={item.href} onClick={close} className="block rounded-lg px-1 py-3 text-base">
                         {item.label}
                       </NavLink>

@@ -4,8 +4,10 @@
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
 
-  /* neutrals (warm, matches the org's logo background) */
-  --color-bg: oklch(0.98 0.006 60);
+  /* neutrals. The page itself is white (the review found the old cream
+     background made the site feel like a template); warm cream survives as
+     a section tint (--color-cream). */
+  --color-bg: #ffffff;
   --color-surface: oklch(1 0 0);
   --color-surface-soft: oklch(0.97 0.006 60);
   --color-surface-soft-2: oklch(0.955 0.012 60);
@@ -36,6 +38,18 @@
   --color-blue: oklch(0.42 0.13 223);
   --color-blue-hover: oklch(0.592 0.148 223);
   --color-blue-soft: oklch(0.93 0.05 223);
+
+  /* "Old feeling + new usability" palette (Dec 2026 redesign): the bold
+     royal blue of the original site, a warm gold for giving, and the light
+     sky-blue section tint. */
+  --color-royal: #0b3a8c;
+  --color-royal-deep: #072766;
+  --color-royal-soft: #1d4fa6;
+  --color-gold: #f4b740;
+  --color-gold-hover: #f7c564;
+  --color-sky: #8fddf3;
+  --color-sky-soft: #e3f3fb;
+  --color-cream: #f7f5f0;
 
   /* status colors */
   --color-success-bg: oklch(0.93 0.08 145);

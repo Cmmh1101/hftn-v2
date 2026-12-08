@@ -22,7 +22,7 @@ export function LocaleSwitcher({ onDark = false }: { onDark?: boolean }) {
   }
 
   return (
-    <div className="flex items-center gap-0.5 text-[13px] font-bold">
+    <div className={cn("flex items-center gap-0.5 rounded-full border p-0.5 text-[12px] font-bold", onDark ? "border-white/30" : "border-border")}>
       {LOCALES.map((l) => (
         <button
           key={l.code}
@@ -30,14 +30,14 @@ export function LocaleSwitcher({ onDark = false }: { onDark?: boolean }) {
           onClick={() => switchTo(l.code)}
           aria-current={locale === l.code}
           className={cn(
-            "rounded px-2 py-1",
+            "cursor-pointer rounded-full px-2.5 py-1",
             locale === l.code
               ? onDark
                 ? "bg-accent-strong text-accent-ink"
-                : "bg-ink text-white"
+                : "bg-royal text-white"
               : onDark
                 ? "text-sidebar-inactive hover:text-white"
-                : "text-ink-soft hover:text-ink",
+                : "text-royal-soft hover:text-royal",
           )}
         >
           {l.label}

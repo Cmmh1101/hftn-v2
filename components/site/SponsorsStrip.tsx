@@ -3,8 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { getSponsors } from "@/lib/queries";
 import { getPublicUrl } from "@/lib/storage";
 
-/** Logo wall of sponsors and partners; renders nothing while there are none. */
-export async function SponsorsStrip({ className }: { className?: string }) {
+/**
+ * Logo wall of sponsors and partners; renders nothing while there are none.
+ * "compact" is a single labelled row of logos with no heading or scrolling,
+ * used inside the home page's "Trusted and accountable" section.
+ */
+export async function SponsorsStrip({ className, variant = "marquee", label }: { className?: string; variant?: "marquee" | "compact"; label?: string }) {
   const [t, tA11y, sponsors] = await Promise.all([
     getTranslations("sponsors"),
     getTranslations("a11y"),
@@ -12,6 +16,37 @@ export async function SponsorsStrip({ className }: { className?: string }) {
   ]);
   const visible = sponsors.filter((s) => getPublicUrl(s.logo_path));
   if (visible.length === 0) return null;
+  if (variant === "compact") {
+    return (
+      <div className={className}>
+        <div className="flex flex-wrap items-center gap-3">
+          {label ? <span className="mr-2 text-[13px] font-bold text-royal-deep">{label}</span> : null}
+          <ul role="list" className="flex flex-wrap gap-3">
+            {visible.map((s) => {
+              const logo = (
+                <span className="relative block h-12 w-28 rounded-lg border border-border-soft bg-white">
+                  <Image src={getPublicUrl(s.logo_path)!} alt={s.name} fill sizes="112px" className="object-contain p-2" />
+                </span>
+              );
+              return (
+                <li key={s.id}>
+                  {s.website_url ? (
+                    <a href={s.website_url} target="_blank" rel="noopener noreferrer" className="block">
+                      {logo}
+                      <span className="sr-only">{tA11y("opensInNewTab")}</span>
+                    </a>
+                  ) : (
+                    logo
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
   // Repeat short lists so one copy is always wider than the screen.
   const items = Array.from({ length: Math.ceil(10 / visible.length) }, () => visible).flat();
 

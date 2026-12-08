@@ -169,6 +169,13 @@ export type SiteSettings = {
   letter_501c3_path: string | null;
   hero_photo_path: string | null;
   home_video_url: string | null;
+  // Added in 0020_org_details. Optional so the site keeps working before that
+  // migration has been run.
+  stats_as_of?: string | null;
+  ein?: string | null;
+  mailing_address?: string | null;
+  contact_email?: string | null;
+  contact_phone?: string | null;
 };
 
 export type Verse = {

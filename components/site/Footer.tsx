@@ -1,63 +1,79 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { NewsletterForm } from "@/components/site/NewsletterForm";
+import { getNavGroups } from "@/components/site/Header";
+import { getSiteSettings } from "@/lib/queries";
 import { SOCIALS } from "@/lib/socials";
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="mb-3 text-[13px] font-bold tracking-wide text-label">{title}</div>
-      <div className="flex flex-col text-[15px] sm:gap-2 max-sm:[&_a]:flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:items-center">{children}</div>
-    </div>
-  );
-}
+export async function Footer() {
+  const [t, tA11y, groups, settings] = await Promise.all([
+    getTranslations("footer"),
+    getTranslations("a11y"),
+    getNavGroups(),
+    getSiteSettings(),
+  ]);
 
-export function Footer() {
-  const t = useTranslations("footer");
-  const nav = useTranslations("nav");
+  // Contact lines only show once they are filled in under Admin > Settings,
+  // so the footer never shows placeholder text.
+  const orgLines = [settings.mailing_address, settings.contact_email, settings.contact_phone].filter(Boolean);
 
   return (
-    <footer className="border-t border-border bg-surface-soft-2">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-8 px-5 sm:px-8 pb-7 pt-10 sm:pt-14 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
-        <div className="sm:col-span-2 md:col-span-4 lg:col-span-1">
-          <div className="flex items-center gap-3">
-            <Image src="/brand/logo.png" alt="" width={212} height={180} className="h-12 w-auto" />
-            <div className="font-serif text-[19px] font-bold leading-tight text-ink">Hope For The Nations</div>
-          </div>
-          <p className="mt-2.5 max-w-[280px] text-[15px] leading-relaxed text-muted-2">{t("blurb")}</p>
+    <footer className="bg-royal-deep text-white/80 [&_a]:text-white/80 [&_a:hover]:text-white">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-6 gap-y-9 px-5 pb-10 pt-12 sm:px-8 md:grid-cols-6 md:pt-14">
+        <div className="col-span-2">
+          <div className="font-serif text-[22px] font-semibold text-white">Hope for the Nations</div>
+          <p className="mt-2.5 text-[14px] leading-relaxed">
+            {t("nonprofit")}
+            {settings.ein ? <> · {t("ein", { ein: settings.ein })}</> : null}
+          </p>
+          {orgLines.length > 0 ? (
+            <address className="mt-1 text-[14px] not-italic leading-relaxed">
+              {settings.mailing_address ? <div>{settings.mailing_address}</div> : null}
+              {settings.contact_email || settings.contact_phone ? (
+                <div>
+                  {settings.contact_email ? <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a> : null}
+                  {settings.contact_email && settings.contact_phone ? " · " : null}
+                  {settings.contact_phone ? <a href={`tel:${settings.contact_phone.replace(/[^\d+]/g, "")}`}>{settings.contact_phone}</a> : null}
+                </div>
+              ) : null}
+            </address>
+          ) : null}
         </div>
-        <FooterColumn title={t("explore")}>
-          <Link href="/programs">{nav("programs")}</Link>
-          <Link href="/jornadas">{nav("jornadas")}</Link>
-          <Link href="/stories">{nav("storiesBlog")}</Link>
-          <Link href="/impact">{nav("impact")}</Link>
-          <Link href="/events">{nav("events")}</Link>
-          <Link href="/gallery">{nav("gallery")}</Link>
-        </FooterColumn>
-        <FooterColumn title={t("organization")}>
-          <Link href="/about">{nav("aboutOurStory")}</Link>
-          <Link href="/about/team">{nav("team")}</Link>
-          <Link href="/contact">{nav("contact")}</Link>
-          <Link href="/impact">{t("form990")}</Link>
-          <Link href="/impact">{t("the501c3")}</Link>
-        </FooterColumn>
-        <FooterColumn title={t("follow")}>
-          {SOCIALS.map((s) => (
-            <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </FooterColumn>
-        <FooterColumn title={t("newsletterTitle")}>
-          <NewsletterForm />
-        </FooterColumn>
+
+        {groups.map((g) => (
+          <nav key={g.label} aria-label={g.label}>
+            <div className="mb-3 text-[14px] font-bold text-white">{g.label}</div>
+            <ul className="flex flex-col gap-1.5 text-[14px] max-sm:[&_a]:inline-flex max-sm:[&_a]:min-h-10 max-sm:[&_a]:items-center">
+              {g.items.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="underline-offset-4 hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-4 border-t border-border px-5 sm:px-8 py-5 text-[14px] text-label">
-        <span>{t("copyright", { year: new Date().getFullYear() })}</span>
-        <Link href="/admin/login" className="inline-flex min-h-11 items-center hover:text-muted-2">
-          {t("adminLogin")}
-        </Link>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 text-[13px] sm:px-8">
+          <span>{t("copyrightShort", { year: new Date().getFullYear() })}</span>
+          <ul className="flex flex-wrap items-center gap-x-5" aria-label={t("socialLabel")}>
+            {SOCIALS.map((s) => (
+              <li key={s.id}>
+                <a href={s.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {s.label}
+                  <span className="sr-only"> {tA11y("opensInNewTab")}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link href="/admin/login" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {t("adminLogin")}
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

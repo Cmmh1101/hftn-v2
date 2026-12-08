@@ -34,6 +34,21 @@ export async function updateSiteSettings(formData: FormData): Promise<ActionResu
     .eq("id", true);
   if (statsError) return failure(describeDbError(statsError, t, "saveFailed"));
 
+  // Saved separately so the numbers above still save if the 0020_org_details
+  // migration hasn't been run yet; this part then reports its own error.
+  const text = (name: string) => String(formData.get(name) ?? "").trim() || null;
+  const { error: orgError } = await supabase
+    .from("site_settings")
+    .update({
+      stats_as_of: text("stats_as_of"),
+      ein: text("ein"),
+      mailing_address: text("mailing_address"),
+      contact_email: text("contact_email"),
+      contact_phone: text("contact_phone"),
+    })
+    .eq("id", true);
+  if (orgError) return failure(describeDbError(orgError, t, "saveFailed"));
+
   try {
     await saveFiles(formData);
   } catch (e) {
