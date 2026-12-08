@@ -2,7 +2,8 @@ import { Link } from "@/i18n/navigation";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "accent" | "accentOnDark" | "outline" | "outlineOnDark" | "link";
+type Variant = "primary" | "accent" | "accentOnDark" | "outline" | "outlineOnDark" | "link" | "gold" | "royal";
+type Shape = "rounded" | "pill";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
@@ -13,18 +14,29 @@ const variantClasses: Record<Variant, string> = {
   accentOnDark: "bg-accent-strong text-accent-ink hover:brightness-105",
   outline: "border-[1.5px] border-ink text-ink bg-transparent hover:bg-ink/5",
   outlineOnDark: "border-[1.5px] border-white/70 text-white bg-transparent hover:bg-white/10",
+  // Giving: warm gold, used for every Donate / Give call to action.
+  gold: "bg-gold text-royal-deep hover:bg-gold-hover hover:-translate-y-px shadow-[0_1px_2px_rgba(7,39,102,0.15)]",
+  // Solid royal blue: the main non-giving action on light backgrounds.
+  royal: "bg-royal text-white hover:bg-royal-soft hover:text-white hover:-translate-y-px",
   link: "text-blue hover:text-blue-hover bg-transparent p-0! font-bold max-sm:min-h-11",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "text-[15px] px-4 py-2.5 rounded-md",
-  md: "text-base px-[22px] py-3 rounded-md",
-  lg: "text-base px-[26px] py-3.5 rounded-md",
+  sm: "text-[15px] px-4 py-2.5",
+  md: "text-base px-[22px] py-3",
+  lg: "text-base px-[26px] py-3.5",
+};
+
+const shapeClasses: Record<Shape, string> = {
+  rounded: "rounded-md",
+  pill: "rounded-full",
 };
 
 type CommonProps = {
   variant?: Variant;
   size?: Size;
+  /** "pill" is the fully rounded button used by the redesigned public pages. */
+  shape?: Shape;
   children: ReactNode;
   className?: string;
 };
@@ -41,11 +53,12 @@ type ButtonAsLink = CommonProps & {
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-export function Button({ variant = "primary", size = "md", className, children, ...props }: ButtonProps) {
+export function Button({ variant = "primary", size = "md", shape = "rounded", className, children, ...props }: ButtonProps) {
   const classes = cn(
     "inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-70",
     variantClasses[variant],
     variant !== "link" && sizeClasses[size],
+    variant !== "link" && shapeClasses[shape],
     className,
   );
 

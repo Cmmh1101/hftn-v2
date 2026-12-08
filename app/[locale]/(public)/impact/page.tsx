@@ -123,7 +123,7 @@ export default async function ImpactPage() {
         </>
       ) : null}
 
-      <h2 className="mb-5 font-serif text-2xl font-semibold">{t("reportsTitle")}</h2>
+      <h2 id="reports" className="mb-5 scroll-mt-28 font-serif text-2xl font-semibold">{t("reportsTitle")}</h2>
       <div className="mb-11 grid grid-cols-1 gap-4 md:grid-cols-3">
         {REPORTS.map((r) => (
           <Card key={r.label} className="flex items-center justify-between">

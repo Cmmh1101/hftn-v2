@@ -49,6 +49,34 @@ export default async function AdminSettingsPage() {
             <Label>{t("fieldDeployed")}</Label>
             <Input name="total_deployed" defaultValue={settings.total_deployed} className="w-full" />
           </div>
+          <div>
+            <Label>{t("fieldStatsAsOf")}</Label>
+            <Input name="stats_as_of" defaultValue={settings.stats_as_of ?? ""} placeholder={t("fieldStatsAsOfPlaceholder")} className="w-full" />
+            <p className="mt-1 text-[13px] text-label">{t("fieldStatsAsOfHint")}</p>
+          </div>
+        </Card>
+
+        <Card className="flex flex-col gap-4">
+          <h2 className="font-serif text-lg font-semibold">{t("orgTitle")}</h2>
+          <p className="text-[13px] text-label">{t("orgHint")}</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label>{t("fieldEin")}</Label>
+              <Input name="ein" defaultValue={settings.ein ?? ""} placeholder="12-3456789" className="w-full" />
+            </div>
+            <div>
+              <Label>{t("fieldPhone")}</Label>
+              <Input name="contact_phone" type="tel" defaultValue={settings.contact_phone ?? ""} className="w-full" />
+            </div>
+          </div>
+          <div>
+            <Label>{t("fieldEmail")}</Label>
+            <Input name="contact_email" type="email" defaultValue={settings.contact_email ?? ""} className="w-full" />
+          </div>
+          <div>
+            <Label>{t("fieldAddress")}</Label>
+            <Input name="mailing_address" defaultValue={settings.mailing_address ?? ""} className="w-full" />
+          </div>
         </Card>
 
         <Card className="flex flex-col gap-3">

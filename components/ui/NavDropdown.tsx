@@ -77,7 +77,7 @@ export function NavDropdown({ label, items }: { label: string; items: DropdownIt
         }}
         className={cn(
           "flex cursor-pointer items-center gap-1 whitespace-nowrap text-base font-semibold",
-          activeHref ? "text-accent-deep" : "text-ink-soft hover:text-accent-deep",
+          activeHref ? "text-royal underline decoration-gold decoration-2 underline-offset-8" : "text-royal-deep hover:text-royal-soft",
         )}
       >
         {label}
@@ -91,7 +91,7 @@ export function NavDropdown({ label, items }: { label: string; items: DropdownIt
             className="w-[290px] rounded-xl border border-border bg-surface p-2 shadow-[0_18px_40px_rgba(3,48,124,0.16)]"
           >
             {items.map((item) => (
-              <li key={item.href}>
+              <li key={item.label}>
                 <Link
                   href={item.href}
                   aria-current={item.href === activeHref ? "page" : undefined}
@@ -104,7 +104,7 @@ export function NavDropdown({ label, items }: { label: string; items: DropdownIt
                     item.href === activeHref && "bg-surface-soft-2",
                   )}
                 >
-                  <span className="block text-base font-bold text-ink">{item.label}</span>
+                  <span className="block text-base font-bold text-royal">{item.label}</span>
                   {item.description ? (
                     <span className="mt-0.5 block text-[13px] font-medium leading-snug text-muted-2">{item.description}</span>
                   ) : null}
