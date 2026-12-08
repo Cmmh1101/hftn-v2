@@ -125,8 +125,15 @@ export async function getEvents(locale?: string): Promise<Event[]> {
   return locale ? rows.map((r) => localizeRow(r, EVENT_FIELDS, toContentLocale(locale))) : rows;
 }
 
-export async function getNextEvent(locale?: string): Promise<Event | null> {
+/** Events from today on, soonest first. Past events drop off the public site by themselves. */
+export async function getUpcomingEvents(locale?: string): Promise<Event[]> {
+  const today = new Date().toISOString().slice(0, 10);
   const events = await getEvents(locale);
+  return events.filter((e) => e.event_date >= today);
+}
+
+export async function getNextEvent(locale?: string): Promise<Event | null> {
+  const events = await getUpcomingEvents(locale);
   return events.find((e) => e.status === "Active") ?? events[0] ?? null;
 }
 

@@ -315,7 +315,10 @@
   "events": {
     "eyebrow": "Get involved",
     "title": "Events",
-    "intro": "Fundraising events that make next year's jornadas possible."
+    "intro": "Fundraising events that make next year's jornadas possible.",
+    "noUpcomingTitle": "No upcoming events right now",
+    "noUpcomingBody": "New fundraisers and volunteer days are announced in our monthly newsletter.",
+    "noUpcomingCta": "Get the newsletter"
   },
   "stories": {
     "eyebrow": "Real lives, real impact",
@@ -427,7 +430,9 @@
     "sponsorStudent": "Sponsor a Student",
     "sponsorNote": "Sponsoring a School of Hope student commits to $150/month through the end of the current calendar year.",
     "errorAmount": "Enter an amount of at least $1.",
-    "errorGeneric": "Something went wrong. Please try again."
+    "errorGeneric": "Something went wrong. Please try again.",
+    "howUsed": "Hope for the Nations is a registered 501(c)(3) nonprofit, so your gift is tax-deductible as allowed by law. Every gift goes to jornadas, School of Hope scholarships and relief.",
+    "howUsedLink": "See our financials"
   },
   "donateThankYou": {
     "eyebrow": "Thank you",

@@ -315,7 +315,10 @@
   "events": {
     "eyebrow": "Involúcrate",
     "title": "Eventos",
-    "intro": "Eventos de recaudación que hacen posibles las jornadas del próximo año."
+    "intro": "Eventos de recaudación que hacen posibles las jornadas del próximo año.",
+    "noUpcomingTitle": "No hay eventos próximos por ahora",
+    "noUpcomingBody": "Anunciamos nuevos eventos de recaudación y jornadas de voluntariado en nuestro boletín mensual.",
+    "noUpcomingCta": "Recibe el boletín"
   },
   "stories": {
     "eyebrow": "Vidas reales, impacto real",
@@ -427,7 +430,9 @@
     "sponsorStudent": "Apadrinar a un Estudiante",
     "sponsorNote": "Apadrinar a un estudiante de School of Hope implica una donación mensual de $150 hasta el final del año calendario en curso.",
     "errorAmount": "Ingresa un monto de al menos $1.",
-    "errorGeneric": "Algo salió mal. Por favor, inténtalo de nuevo."
+    "errorGeneric": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "howUsed": "Hope for the Nations es una organización sin fines de lucro 501(c)(3) registrada, por lo que tu donación es deducible de impuestos según lo permita la ley. Cada donación se destina a jornadas, becas de School of Hope y ayuda en emergencias.",
+    "howUsedLink": "Ver nuestras finanzas"
   },
   "donateThankYou": {
     "eyebrow": "Gracias",
