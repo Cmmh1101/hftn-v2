@@ -54,8 +54,8 @@ export async function getNavGroups(): Promise<NavGroup[]> {
       label: t("getInvolved"),
       items: [
         { href: "/events", label: t("events"), description: t("eventsDesc") },
-        { href: "/contact", label: t("volunteer"), description: t("volunteerDesc") },
-        { href: "/contact", label: t("partner"), description: t("partnerDesc") },
+        { href: "/volunteer", label: t("volunteer"), description: t("volunteerDesc") },
+        { href: "/partner", label: t("partner"), description: t("partnerDesc") },
         { href: "/#newsletter", label: t("newsletter"), description: t("newsletterDesc") },
       ],
     },

@@ -58,7 +58,7 @@ export async function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 text-[13px] sm:px-8">
           <span>{t("copyrightShort", { year: new Date().getFullYear() })}</span>
-          <ul className="flex flex-wrap items-center gap-x-5" aria-label={t("socialLabel")}>
+          <ul className="flex flex-wrap items-center gap-x-5">
             {SOCIALS.map((s) => (
               <li key={s.id}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
@@ -67,6 +67,16 @@ export async function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {t("privacy")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {t("terms")}
+              </Link>
+            </li>
             <li>
               <Link href="/admin/login" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 {t("adminLogin")}

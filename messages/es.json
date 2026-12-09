@@ -832,5 +832,46 @@
     "previous": "Versículo anterior",
     "next": "Versículo siguiente",
     "goTo": "Mostrar versículo {number} de {total}"
+  },
+  "volunteer": {
+    "eyebrow": "Participa",
+    "title": "Sé voluntario",
+    "intro": "Da tu tiempo, tus talentos o tu voz. Cada jornada, cada clase y cada evento es posible gracias a los voluntarios.",
+    "waysTitle": "Formas de ayudar",
+    "jornadaTitle": "Sirve en una jornada",
+    "jornadaBody": "Sirve comidas calientes, entrega útiles escolares, corta cabello o apoya la atención médica en jornadas en Venezuela y otros lugares.",
+    "tutorTitle": "Acompaña a un estudiante de School of Hope",
+    "tutorBody": "Reúnete en línea con un estudiante para practicar inglés o español, o ayudarle con sus tareas. Unas pocas horas al mes hacen una gran diferencia.",
+    "eventsTitle": "Ayuda en nuestros eventos",
+    "eventsBody": "Los eventos de recaudación y días comunitarios en Estados Unidos necesitan manos para montar, recibir a los invitados y dar seguimiento.",
+    "skillsTitle": "Comparte tus talentos",
+    "skillsBody": "Fotografía, traducción, diseño, contabilidad o redes sociales: cuéntanos qué sabes hacer.",
+    "formTitle": "Cuéntanos cómo te gustaría ayudar",
+    "formIntro": "Envíanos un mensaje y alguien de nuestro equipo te responderá.",
+    "formPlaceholder": "Qué te interesa, dónde vives y cuándo tienes disponibilidad"
+  },
+  "partner": {
+    "eyebrow": "Participa",
+    "title": "Alíate con nosotros",
+    "intro": "Iglesias, escuelas, empresas y fundaciones nos ayudan a llegar a más familias. Encontremos la alianza que mejor se adapte a ti.",
+    "waysTitle": "Con quién nos aliamos",
+    "churchesTitle": "Iglesias",
+    "churchesBody": "Patrocina una jornada, envía un equipo misionero u ora con nosotros por las comunidades que servimos.",
+    "schoolsTitle": "Escuelas",
+    "schoolsBody": "Conecta a tus estudiantes con School of Hope mediante intercambios, colectas de libros o proyectos de servicio.",
+    "businessesTitle": "Empresas",
+    "businessesBody": "Iguala las donaciones de tus empleados, patrocina un evento o dona productos y servicios.",
+    "foundationsTitle": "Fundaciones",
+    "foundationsBody": "Financia un programa con metas e informes claros. Nuestro Formulario 990, la carta 501(c)(3) y nuestras cifras de impacto son públicos.",
+    "financialsLink": "Ver nuestras finanzas →",
+    "formTitle": "Iniciemos una conversación",
+    "formIntro": "Cuéntanos sobre tu organización y coordinaremos un momento para hablar.",
+    "formPlaceholder": "Tu organización y lo que tienes en mente"
+  },
+  "legal": {
+    "privacyTitle": "Política de Privacidad",
+    "termsTitle": "Términos de Uso",
+    "eyebrow": "Legal",
+    "updated": "Última actualización: {date}"
   }
 }

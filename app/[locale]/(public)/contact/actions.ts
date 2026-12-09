@@ -12,7 +12,12 @@ export async function submitContact(_prevState: ContactFormState, formData: Form
   const t = await getTranslations("contact");
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  const message = String(formData.get("message") ?? "").trim();
+  const typed = String(formData.get("message") ?? "").trim();
+  // Volunteer and Partner pages use this same form; their topic is put in
+  // front of the message so it shows in the admin inbox, email and Sheet.
+  const topic = String(formData.get("topic") ?? "");
+  const TOPIC_TAGS: Record<string, string> = { volunteer: "[Volunteer]", partner: "[Partnership]" };
+  const message = typed && TOPIC_TAGS[topic] ? `${TOPIC_TAGS[topic]} ${typed}` : typed;
 
   if (!name || !email || !message) {
     return { status: "error", message: t("errorFields") };
