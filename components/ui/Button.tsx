@@ -55,7 +55,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 export function Button({ variant = "primary", size = "md", shape = "pill", className, children, ...props }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-70",
+    "inline-flex max-w-full items-center justify-center gap-2 text-center leading-snug font-bold cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-70",
     variantClasses[variant],
     variant !== "link" && sizeClasses[size],
     variant !== "link" && shapeClasses[shape],
