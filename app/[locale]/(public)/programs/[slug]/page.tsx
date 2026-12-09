@@ -54,16 +54,25 @@ export default async function ProgramDetailPage({ params }: Params) {
 
   return (
     <main className="mx-auto max-w-[1240px] px-5 sm:px-8 pb-16 sm:pb-20 pt-10 sm:pt-14">
-      <Link href="/programs" className="text-[15px] font-semibold text-blue">
-        ← {t("backToPrograms")}
-      </Link>
-
-      <header className="mt-6 max-w-[820px]">
-        <span className="text-[13px] font-bold uppercase tracking-[2px] text-blue">
-          {tCategory(program.category)} · {typeLabel}
-        </span>
-        <h1 className="mt-3 font-serif text-[34px] font-semibold leading-tight sm:text-[44px]">{program.name}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted lg:text-xl">{program.summary}</p>
+      {/* Royal-blue band like every other page header, with the way back to all programs. */}
+      <header className="relative -mt-10 mx-[calc(50%-50vw)] bg-royal text-white sm:-mt-14">
+        <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 md:py-16">
+          <Link href="/programs" className="text-[15px] font-semibold text-white/85 hover:text-white">
+            ← {t("backToPrograms")}
+          </Link>
+          <div className="mt-6 max-w-[820px]">
+            <span className="text-[12px] font-bold uppercase tracking-[2.5px] text-sky">
+              {tCategory(program.category)} · {typeLabel}
+            </span>
+            <h1 className="mt-3 font-serif text-[38px] font-semibold leading-[1.08] sm:text-[48px]">{program.name}</h1>
+            <p className="mt-4 text-[17px] leading-relaxed text-white/90 lg:text-lg">{program.summary}</p>
+            <div className="mt-7">
+              <Button href="/donate" variant="accent" size="lg">
+                {t("supportProgram")}
+              </Button>
+            </div>
+          </div>
+        </div>
       </header>
 
       {cover ? (
@@ -72,7 +81,7 @@ export default async function ProgramDetailPage({ params }: Params) {
           alt={program.name}
           aspect="21/9"
           rounded="14px"
-          className="mt-8 max-md:aspect-[4/3]!"
+          className="mt-10 max-md:aspect-[4/3]!"
           sizes="(max-width: 1240px) 100vw, 1240px"
           priority
         />

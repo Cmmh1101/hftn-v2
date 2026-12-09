@@ -27,8 +27,8 @@ function DesignationPill({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-full border border-border px-4.5 py-2.5 text-[15px] font-bold",
-        selected ? "bg-ink text-white" : "bg-surface text-muted",
+        "cursor-pointer rounded-full border border-border px-4.5 py-2.5 text-[15px] font-bold",
+        selected ? "border-royal bg-royal text-white" : "bg-white text-muted hover:border-royal/40",
       )}
     >
       {children}
@@ -116,7 +116,7 @@ export function DonateForm({ programs }: { programs: Program[] }) {
             className="min-w-0 cursor-pointer p-3! text-center sm:p-6!"
             onClick={() => setTierIndex(i)}
           >
-            <div className="font-serif text-xl font-bold sm:text-2xl">{tier.label}</div>
+            <div className="font-serif text-xl font-bold text-royal sm:text-2xl">{tier.label}</div>
             <div className="mt-1.5 text-[13px] text-muted-2">{tier.desc}</div>
           </Card>
         ))}

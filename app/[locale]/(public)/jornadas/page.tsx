@@ -106,7 +106,7 @@ export default async function JornadasPage() {
         </section>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-lg bg-gradient-to-br from-ink-soft via-ink to-ink-dark p-9 shadow-[0_4px_20px_rgba(1,19,50,0.25)]">
+      <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-royal p-9">
         <div>
           <h2 className="font-serif text-[22px] font-semibold text-white">{t("ctaTitle")}</h2>
           <p className="mt-1.5 text-[15px] text-white/80">{t("ctaBody")}</p>

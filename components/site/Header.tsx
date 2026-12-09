@@ -91,7 +91,7 @@ export async function Header() {
           <div className="hidden min-[900px]:block">
             <LocaleSwitcher />
           </div>
-          <Button href="/donate" variant="gold" shape="pill" size="sm" className="px-5">
+          <Button href="/donate" variant="gold" shape="pill" size="sm" className="whitespace-nowrap px-5">
             {t("donate")}
           </Button>
           <MobileNav menuLabel={t("menu")} sections={groups.map((g) => ({ title: g.label, items: g.items }))} />

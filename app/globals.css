@@ -17,9 +17,9 @@
 
   /* org navy — replaces the former near-black "ink", per the live
      hopeforthenations7.org brand (#03307c / #011332) */
-  --color-ink: #03307c;
-  --color-ink-dark: #011332;
-  --color-ink-soft: #2e5fa0;
+  --color-ink: #0b3a8c;
+  --color-ink-dark: #072766;
+  --color-ink-soft: #1d4fa6;
   --color-sidebar-inactive: #9fb8d9;
   --color-muted: oklch(0.4 0.015 60);
   --color-muted-2: oklch(0.45 0.015 60);
@@ -27,17 +27,17 @@
 
   /* navy/sky-blue accent — primary CTAs, stats, active states.
      accent-strong (#5ecbea) is the org's real headline sky-blue. */
-  --color-accent: #011332;
+  --color-accent: #0b3a8c;
   --color-accent-deep: var(--color-blue);
-  --color-accent-strong: #5ecbea;
-  --color-accent-soft: #eaf4fc;
-  --color-accent-soft-2: #dceefa;
+  --color-accent-strong: #8fddf3;
+  --color-accent-soft: #e3f3fb;
+  --color-accent-soft-2: #d3ebf8;
   --color-accent-ink: #011332;
 
   /* blue accent — links, section eyebrows, admin bars */
-  --color-blue: oklch(0.42 0.13 223);
-  --color-blue-hover: oklch(0.592 0.148 223);
-  --color-blue-soft: oklch(0.93 0.05 223);
+  --color-blue: #1d4fa6;
+  --color-blue-hover: #0b3a8c;
+  --color-blue-soft: #dbe8f8;
 
   /* "Old feeling + new usability" palette (Dec 2026 redesign): the bold
      royal blue of the original site, a warm gold for giving, and the light
@@ -64,6 +64,9 @@
     background: var(--color-bg);
     /* Manrope turns "(c)" into © via a ligature, which turned "501(c)(3)" into "501©(3)". */
     font-variant-ligatures: no-common-ligatures;
+    /* Full-width page bands (PageIntro) reach the viewport edges with 100vw;
+       clip keeps that from adding a sideways scrollbar. */
+    overflow-x: clip;
   }
 
   a {

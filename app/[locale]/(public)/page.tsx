@@ -422,7 +422,7 @@ export default async function HomePage() {
                 <div className="mt-5">
                   <Button href={h.href} variant={h.variant} shape="pill" size="sm">
                     {h.cta}
-                    <ArrowRight aria-hidden className="h-4 w-4" />
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
                   </Button>
                 </div>
               </li>

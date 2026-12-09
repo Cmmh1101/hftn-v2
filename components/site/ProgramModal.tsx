@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Photo } from "@/components/ui/Photo";
 import { cn } from "@/lib/cn";
+import { Link } from "@/i18n/navigation";
 
 export type ProgramCardData = {
   id: string;
@@ -155,34 +156,55 @@ export function ProgramCard({ program }: { program: ProgramCardData }) {
   const [open, setOpen] = useState(false);
   const photoCount = new Set([program.photo_path, ...program.photos].filter(Boolean)).size;
 
+  const card = (
+    <Card padding="none" className="card-lift h-full cursor-pointer overflow-hidden">
+      <div className="relative">
+        <Photo path={program.photo_path ?? program.photos[0]} alt={program.name} aspect="4/3" label={`PHOTO — ${program.name}`} rounded="0" />
+        {photoCount > 1 ? (
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-ink-dark/75 px-2.5 py-1 text-[12px] font-bold text-white">
+            <Images aria-hidden className="h-3.5 w-3.5" />
+            {photoCount}
+          </span>
+        ) : null}
+      </div>
+      <div className="p-5">
+        <span className="text-[12px] font-bold uppercase tracking-[1.5px] text-royal-soft">{program.categoryLabel}</span>
+        <h3 className="mt-2 font-serif text-[21px] font-semibold text-royal">{program.name}</h3>
+        <p className="mt-2 text-[15px] leading-normal text-muted">{program.summary}</p>
+      </div>
+    </Card>
+  );
+
+  // A program with its own page links straight to it; the dialog is only the
+  // fallback for programs that don't have a page (no slug) yet.
+  if (program.slug) {
+    return (
+      <Link href={`/programs/${program.slug}`} className="block h-full text-left">
+        {card}
+      </Link>
+    );
+  }
+
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="text-left" aria-haspopup="dialog">
-        <Card padding="none" className="card-lift h-full cursor-pointer overflow-hidden">
-          <div className="relative">
-            <Photo path={program.photo_path ?? program.photos[0]} alt={program.name} aspect="4/3" label={`PHOTO — ${program.name}`} rounded="0" />
-            {photoCount > 1 ? (
-              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-ink-dark/75 px-2.5 py-1 text-[12px] font-bold text-white">
-                <Images aria-hidden className="h-3.5 w-3.5" />
-                {photoCount}
-              </span>
-            ) : null}
-          </div>
-          <div className="p-5">
-            <span className="text-[12.5px] font-bold tracking-wide text-blue">{program.categoryLabel.toUpperCase()}</span>
-            <h3 className="mt-2 font-serif text-[19px]">{program.name}</h3>
-            <p className="mt-2 text-[15px] leading-normal text-muted">{program.summary}</p>
-          </div>
-        </Card>
+        {card}
       </button>
       {open ? <ProgramModal program={program} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }
 
-/** "See more" button for the featured program: opens the same details dialog. */
+/** "See more" for the featured program: its page, or the details dialog when it has none. */
 export function ProgramMoreButton({ program, children }: { program: ProgramCardData; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  if (program.slug) {
+    return (
+      <Button href={`/programs/${program.slug}`} variant="primary">
+        {children}
+      </Button>
+    );
+  }
   return (
     <>
       <Button type="button" variant="primary" onClick={() => setOpen(true)} aria-haspopup="dialog">

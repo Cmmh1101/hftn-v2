@@ -110,7 +110,7 @@ export default async function AboutPage() {
           </ol>
         </section>
 
-        <figure className="relative mb-16 overflow-hidden rounded-2xl bg-gradient-to-br from-ink-soft via-ink to-ink-dark px-6 py-12 text-center text-white sm:px-14 sm:py-16">
+        <figure className="relative mb-16 overflow-hidden rounded-2xl bg-royal px-6 py-12 text-center text-white sm:px-14 sm:py-16">
           <blockquote className="mx-auto max-w-[820px] font-serif text-xl font-medium italic leading-relaxed sm:text-2xl">
             “{t("quote")}”
           </blockquote>
