@@ -10,7 +10,11 @@ import { submitContact, type ContactFormState } from "@/app/[locale]/(public)/co
 
 const initialState: ContactFormState = { status: "idle" };
 
-export function ContactForm() {
+/**
+ * `topic` tags the message (e.g. "volunteer", "partner") so the team can tell
+ * where it came from; `messagePlaceholder` lets a page ask a better question.
+ */
+export function ContactForm({ topic, messagePlaceholder }: { topic?: "volunteer" | "partner"; messagePlaceholder?: string } = {}) {
   const t = useTranslations("contact");
   const toast = useToast();
   const [state, formAction, pending] = useActionState(submitContact, initialState);
@@ -28,9 +32,16 @@ export function ContactForm() {
 
   return (
     <form action={formAction} aria-busy={pending} className="flex flex-col gap-3.5">
-      <Input placeholder={t("namePlaceholder")} name="name" required />
-      <Input placeholder={t("emailPlaceholder")} name="email" type="email" required />
-      <Textarea placeholder={t("messagePlaceholder")} name="message" rows={5} required />
+      {topic ? <input type="hidden" name="topic" value={topic} /> : null}
+      <Input placeholder={t("namePlaceholder")} name="name" aria-label={t("namePlaceholder")} required />
+      <Input placeholder={t("emailPlaceholder")} name="email" type="email" aria-label={t("emailPlaceholder")} required />
+      <Textarea
+        placeholder={messagePlaceholder ?? t("messagePlaceholder")}
+        aria-label={messagePlaceholder ?? t("messagePlaceholder")}
+        name="message"
+        rows={5}
+        required
+      />
       {state.status === "error" ? <p className="text-[13px] text-red-600">{state.message}</p> : null}
       <Button type="submit" variant="primary" className="w-fit" disabled={pending}>
         {pending ? (

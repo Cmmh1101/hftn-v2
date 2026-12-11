@@ -832,5 +832,46 @@
     "previous": "Previous verse",
     "next": "Next verse",
     "goTo": "Show verse {number} of {total}"
+  },
+  "volunteer": {
+    "eyebrow": "Get involved",
+    "title": "Volunteer with us",
+    "intro": "Give your time, your skills or your voice. Every jornada, every class and every event runs on volunteers.",
+    "waysTitle": "Ways to help",
+    "jornadaTitle": "Serve at a jornada",
+    "jornadaBody": "Serve hot meals, hand out school supplies, give haircuts or support medical care on outreach days in Venezuela and beyond.",
+    "tutorTitle": "Tutor a School of Hope student",
+    "tutorBody": "Meet online with a student to practice English or Spanish, or help with schoolwork. A few hours a month makes a real difference.",
+    "eventsTitle": "Help at our events",
+    "eventsBody": "Fundraisers and community days in the United States need hands for setup, welcome tables and follow-up.",
+    "skillsTitle": "Share your skills",
+    "skillsBody": "Photography, translation, design, accounting or social media: tell us what you do well.",
+    "formTitle": "Tell us how you'd like to help",
+    "formIntro": "Send us a note and someone from our team will get back to you.",
+    "formPlaceholder": "Which of these interests you, where you live, and when you're available"
+  },
+  "partner": {
+    "eyebrow": "Get involved",
+    "title": "Partner with us",
+    "intro": "Churches, schools, businesses and foundations help us reach more families. Let's find the partnership that fits you.",
+    "waysTitle": "Who we partner with",
+    "churchesTitle": "Churches",
+    "churchesBody": "Sponsor a jornada, send a mission team, or pray with us for the communities we serve.",
+    "schoolsTitle": "Schools",
+    "schoolsBody": "Connect your students with School of Hope through exchanges, book drives or service projects.",
+    "businessesTitle": "Businesses",
+    "businessesBody": "Match employee giving, sponsor an event, or donate goods and services.",
+    "foundationsTitle": "Foundations",
+    "foundationsBody": "Fund a program with clear goals and reporting. Our Form 990, 501(c)(3) letter and impact numbers are public.",
+    "financialsLink": "See our financials →",
+    "formTitle": "Start a conversation",
+    "formIntro": "Tell us about your organization and we'll set up a time to talk.",
+    "formPlaceholder": "Your organization and what you have in mind"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use",
+    "eyebrow": "Legal",
+    "updated": "Last updated: {date}"
   }
 }

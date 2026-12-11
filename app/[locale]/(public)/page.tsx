@@ -129,8 +129,8 @@ export default async function HomePage() {
 
   const HELP = [
     { title: t("helpMonthlyTitle"), body: t("helpMonthlyBody"), cta: t("helpMonthlyCta"), href: "/donate", variant: "gold" as const },
-    { title: t("helpVolunteerTitle"), body: t("helpVolunteerBody"), cta: t("helpVolunteerCta"), href: "/contact", variant: "royal" as const },
-    { title: t("helpPartnerTitle"), body: t("helpPartnerBody"), cta: t("helpPartnerCta"), href: "/contact", variant: "royal" as const },
+    { title: t("helpVolunteerTitle"), body: t("helpVolunteerBody"), cta: t("helpVolunteerCta"), href: "/volunteer", variant: "royal" as const },
+    { title: t("helpPartnerTitle"), body: t("helpPartnerBody"), cta: t("helpPartnerCta"), href: "/partner", variant: "royal" as const },
   ];
 
   return (
