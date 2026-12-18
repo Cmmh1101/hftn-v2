@@ -18,7 +18,7 @@ export default async function EventsPage() {
         <Card highlight padding="lg" className="max-w-[720px]">
           <h2 className="font-serif text-2xl font-semibold text-royal">{t("noUpcomingTitle")}</h2>
           <p className="mt-2 text-base leading-relaxed text-muted">{t("noUpcomingBody")}</p>
-          <Button href="/#newsletter" variant="primary" className="mt-5">
+          <Button href="/newsletter" variant="primary" className="mt-5">
             {t("noUpcomingCta")}
           </Button>
         </Card>

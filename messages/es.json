@@ -873,5 +873,19 @@
     "termsTitle": "Términos de Uso",
     "eyebrow": "Legal",
     "updated": "Última actualización: {date}"
+  },
+  "newsletterPage": {
+    "eyebrow": "Involúcrate",
+    "title": "Nuestro boletín",
+    "intro": "Historias del terreno, una vez al mes. Mira lo que tus oraciones y ofrendas están haciendo en Venezuela, Centroamérica y Estados Unidos.",
+    "formTitle": "Suscríbete",
+    "formIntro": "Déjanos tu correo y te enviaremos una carta al mes. Sin spam, y puedes darte de baja cuando quieras.",
+    "perksTitle": "Qué recibirás",
+    "storiesTitle": "Historias del terreno",
+    "storiesBody": "Noticias de la Escuela de Esperanza, nuestras jornadas y las familias que acompañamos.",
+    "eventsTitle": "Eventos y formas de ayudar",
+    "eventsBody": "Entérate primero de eventos de recaudación, viajes de voluntariado y necesidades urgentes.",
+    "monthlyTitle": "Una vez al mes",
+    "monthlyBody": "Una carta breve al mes, nunca más. Tu correo se queda con nosotros."
   }
 }

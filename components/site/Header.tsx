@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { MobileNav } from "@/components/site/MobileNav";
+import { NavLink } from "@/components/ui/NavLink";
 import { getPrograms } from "@/lib/queries";
 
 export type NavGroup = {
@@ -56,7 +57,7 @@ export async function getNavGroups(): Promise<NavGroup[]> {
         { href: "/events", label: t("events"), description: t("eventsDesc") },
         { href: "/volunteer", label: t("volunteer"), description: t("volunteerDesc") },
         { href: "/partner", label: t("partner"), description: t("partnerDesc") },
-        { href: "/#newsletter", label: t("newsletter"), description: t("newsletterDesc") },
+        { href: "/newsletter", label: t("newsletter"), description: t("newsletterDesc") },
       ],
     },
   ];
@@ -82,6 +83,10 @@ export async function Header() {
         {/* Full menu stays visible down to 900px (most laptops and tablets in
             landscape); below that it moves into the menu button. */}
         <nav aria-label={t("mainNavLabel")} className="hidden items-center gap-6 min-[900px]:flex lg:gap-8">
+          {/* A plain Home link first, so visitors can always find their way back. */}
+          <NavLink href="/" tone="header">
+            {t("home")}
+          </NavLink>
           {groups.map((g) => (
             <NavDropdown key={g.label} label={g.label} items={g.items} />
           ))}
@@ -94,7 +99,10 @@ export async function Header() {
           <Button href="/donate" variant="gold" shape="pill" size="sm" className="whitespace-nowrap px-5">
             {t("donate")}
           </Button>
-          <MobileNav menuLabel={t("menu")} sections={groups.map((g) => ({ title: g.label, items: g.items }))} />
+          <MobileNav menuLabel={t("menu")} sections={[
+              { items: [{ href: "/", label: t("home") }] },
+              ...groups.map((g) => ({ title: g.label, items: g.items })),
+            ]} />
         </div>
       </div>
     </header>
