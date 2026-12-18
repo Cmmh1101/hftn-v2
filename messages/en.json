@@ -873,5 +873,19 @@
     "termsTitle": "Terms of Use",
     "eyebrow": "Legal",
     "updated": "Last updated: {date}"
+  },
+  "newsletterPage": {
+    "eyebrow": "Get involved",
+    "title": "Our newsletter",
+    "intro": "Stories from the field, once a month. See what your prayers and gifts are doing in Venezuela, Central America and the United States.",
+    "formTitle": "Sign up",
+    "formIntro": "Leave your email and we'll send you one letter a month. No spam, and you can unsubscribe at any time.",
+    "perksTitle": "What you'll get",
+    "storiesTitle": "Stories from the field",
+    "storiesBody": "News from the School of Hope, our jornadas and the families we walk alongside.",
+    "eventsTitle": "Events and ways to help",
+    "eventsBody": "Be the first to hear about fundraisers, volunteer trips and urgent needs.",
+    "monthlyTitle": "Once a month",
+    "monthlyBody": "One short letter a month, never more. Your email stays with us."
   }
 }
