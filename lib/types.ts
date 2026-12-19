@@ -176,6 +176,9 @@ export type SiteSettings = {
   mailing_address?: string | null;
   contact_email?: string | null;
   contact_phone?: string | null;
+  // Added in 0021_hero_side_photos; optional for the same reason.
+  hero_side_1_path?: string | null;
+  hero_side_2_path?: string | null;
 };
 
 export type Verse = {

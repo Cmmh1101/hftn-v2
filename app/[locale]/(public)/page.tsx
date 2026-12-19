@@ -83,9 +83,21 @@ export default async function HomePage() {
   const reliefActive = relief?.status === "Active";
 
   const faces = mosaicPhotos(galleryGroups, FACE_TILES.length);
-  // The hero collage: the photo chosen in Admin > Settings, plus two faces from the field.
-  const heroSide = faces.slice(0, 2);
-  const wall = faces.length > 6 ? faces.slice(2) : faces;
+  // The hero collage: the large photo and the two small ones chosen in Admin >
+  // Settings. An empty small slot shows the next newest gallery photo instead.
+  const galleryFill = faces.filter(
+    ({ path }) => path !== settings.hero_side_1_path && path !== settings.hero_side_2_path,
+  );
+  const heroSide = [settings.hero_side_1_path, settings.hero_side_2_path]
+    .map((path) => (path ? { path, alt: t("heroPhotoAlt") } : null))
+    .map((chosen) => {
+      if (chosen) return chosen;
+      const next = galleryFill.shift();
+      return next ? { path: next.path, alt: next.group.caption || next.group.location } : null;
+    })
+    .filter((p): p is { path: string; alt: string } => p !== null);
+  const inHero = new Set(heroSide.map(({ path }) => path));
+  const wall = faces.length > 6 ? faces.filter(({ path }) => !inHero.has(path)) : faces;
 
   const featuredStory = stories[0];
   const homeVideoPoster = settings.home_video_url ? await getVideoPoster(settings.home_video_url) : null;
@@ -172,11 +184,11 @@ export default async function HomePage() {
             />
             {heroSide.length === 2 ? (
               <div className="grid grid-rows-2 gap-3 sm:gap-4">
-                {heroSide.map(({ group, path }) => (
+                {heroSide.map(({ path, alt }) => (
                   <Photo
                     key={path}
                     path={path}
-                    alt={group.caption || group.location}
+                    alt={alt}
                     tone="dark"
                     aspect="auto"
                     rounded="18px"

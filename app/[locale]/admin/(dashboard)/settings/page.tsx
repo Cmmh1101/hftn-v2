@@ -20,6 +20,12 @@ export default async function AdminSettingsPage() {
     { key: "letter_501c3", pathField: "letter_501c3_path" as const, label: t("reportLetter501c3") },
   ];
 
+  const HERO_PHOTOS = [
+    { key: "hero_photo", pathField: "hero_photo_path" as const, label: t("heroMainLabel"), aspect: "3/4", empty: t("noFileYet") },
+    { key: "hero_side_1", pathField: "hero_side_1_path" as const, label: t("heroSide1Label"), aspect: "3/2", empty: t("heroSideEmpty") },
+    { key: "hero_side_2", pathField: "hero_side_2_path" as const, label: t("heroSide2Label"), aspect: "3/2", empty: t("heroSideEmpty") },
+  ];
+
   return (
     <main className="p-4 sm:p-8">
       <h1 className="mb-2 font-serif text-[26px] font-semibold">{t("title")}</h1>
@@ -82,17 +88,27 @@ export default async function AdminSettingsPage() {
         <Card className="flex flex-col gap-3">
           <h2 className="font-serif text-lg font-semibold">{t("heroPhotoTitle")}</h2>
           <p className="text-[13px] text-label">{t("heroPhotoHint")}</p>
-          {settings.hero_photo_path ? (
-            <div className="flex items-center gap-4">
-              <Photo path={settings.hero_photo_path} alt="" aspect="5/4" rounded="8px" className="w-40 shrink-0" />
-              <label className="flex items-center gap-1.5 text-[13px] text-muted">
-                <input type="checkbox" name="remove_hero_photo" /> {tForm("removePhoto")}
-              </label>
-            </div>
-          ) : (
-            <p className="text-[13px] italic text-label">{t("noFileYet")}</p>
-          )}
-          <Input type="file" name="hero_photo_file" accept="image/png,image/jpeg,image/webp" className="w-full" />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {HERO_PHOTOS.map((h) => {
+              const currentPath = settings[h.pathField];
+              return (
+                <div key={h.key} className="flex flex-col gap-2">
+                  <Label>{h.label}</Label>
+                  {currentPath ? (
+                    <>
+                      <Photo path={currentPath} alt="" aspect={h.aspect} rounded="8px" className="w-40" />
+                      <label className="flex items-center gap-1.5 text-[13px] text-muted">
+                        <input type="checkbox" name={`remove_${h.key}`} /> {tForm("removePhoto")}
+                      </label>
+                    </>
+                  ) : (
+                    <p className="text-[13px] italic text-label">{h.empty}</p>
+                  )}
+                  <Input type="file" name={`${h.key}_file`} accept="image/png,image/jpeg,image/webp" className="w-full" />
+                </div>
+              );
+            })}
+          </div>
         </Card>
 
         <Card className="flex flex-col gap-3">

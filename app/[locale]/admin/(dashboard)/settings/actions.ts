@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { uploadFile, deleteFile } from "@/lib/storage";
 
 const REPORTS = ["annual_report", "form_990", "letter_501c3"] as const;
+const HERO_PHOTOS = ["hero_photo", "hero_side_1", "hero_side_2"] as const;
 
 function revalidateSettings() {
   for (const locale of ["en", "es"]) {
@@ -61,7 +62,7 @@ export async function updateSiteSettings(formData: FormData): Promise<ActionResu
   return success(t("settingsSaved"));
 }
 
-// Reports (PDFs) and the home-page photo; runs after the numbers are saved.
+// Reports (PDFs) and the home-page photos; runs after the numbers are saved.
 async function saveFiles(formData: FormData) {
   const supabase = await createClient();
 
@@ -81,18 +82,24 @@ async function saveFiles(formData: FormData) {
     }
   }
 
-  const heroFile = formData.get("hero_photo_file") as File | null;
-  const removeHero = formData.get("remove_hero_photo") === "on";
-  if ((heroFile && heroFile.size > 0) || removeHero) {
-    const { data: current } = await supabase.from("site_settings").select("hero_photo_path").eq("id", true).single();
-    if (heroFile && heroFile.size > 0) {
-      // A fresh filename per upload: a reused path would keep serving the old
-      // image from the image CDN's cache after a replacement.
-      const path = await uploadFile(heroFile, "site", `hero-${Date.now()}`);
-      await supabase.from("site_settings").update({ hero_photo_path: path }).eq("id", true);
-    } else {
-      await supabase.from("site_settings").update({ hero_photo_path: null }).eq("id", true);
+  // The home page hero: the large photo plus the two small ones beside it.
+  for (const key of HERO_PHOTOS) {
+    const pathColumn = `${key}_path`;
+    const file = formData.get(`${key}_file`) as File | null;
+    const remove = formData.get(`remove_${key}`) === "on";
+    if (!(file && file.size > 0) && !remove) continue;
+
+    const { data } = await supabase.from("site_settings").select(pathColumn).eq("id", true).single();
+    const current = (data as Record<string, string | null> | null)?.[pathColumn];
+    // A fresh filename per upload: a reused path would keep serving the old
+    // image from the image CDN's cache after a replacement.
+    const path = file && file.size > 0 ? await uploadFile(file, "site", `${key.replace(/_/g, "-")}-${Date.now()}`) : null;
+    const { error } = await supabase.from("site_settings").update({ [pathColumn]: path }).eq("id", true);
+    if (error) {
+      // e.g. the 0021_hero_side_photos migration hasn't been run yet.
+      await deleteFile(path);
+      throw error;
     }
-    await deleteFile(current?.hero_photo_path);
+    await deleteFile(current);
   }
 }
