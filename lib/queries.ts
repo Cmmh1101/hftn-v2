@@ -43,6 +43,8 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   mailing_address: null,
   contact_email: null,
   contact_phone: null,
+  hero_side_1_path: null,
+  hero_side_2_path: null,
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
