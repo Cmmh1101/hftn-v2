@@ -23,6 +23,9 @@ export async function POST(request: Request) {
   const programId = (body.programId as string | null) ?? null;
   const programName = (body.programName as string | null) ?? null;
   const locale = body.locale === "es" ? "es" : "en";
+  // The donate page embeds Stripe's checkout when it has a publishable key, and
+  // falls back to Stripe's own hosted page otherwise.
+  const embedded = body.embedded === true;
 
   if (!Number.isFinite(amountCents) || amountCents < 100) {
     return NextResponse.json({ error: "Enter an amount of at least $1." }, { status: 400 });
@@ -56,9 +59,17 @@ export async function POST(request: Request) {
       ? { subscription_data: { metadata, ...(kind === "sponsorship" ? { cancel_at: sponsorshipCancelAt() } : {}) } }
       : {}),
     metadata,
-    success_url: `${siteUrl}/${locale}/donate/thank-you`,
-    cancel_url: `${siteUrl}/${locale}/donate`,
+    submit_type: kind === "one_time" ? "donate" : undefined,
+    ...(embedded
+      ? {
+          ui_mode: "embedded_page" as const,
+          return_url: `${siteUrl}/${locale}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`,
+        }
+      : {
+          success_url: `${siteUrl}/${locale}/donate/thank-you?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${siteUrl}/${locale}/donate`,
+        }),
   });
 
-  return NextResponse.json({ url: session.url });
+  return NextResponse.json(embedded ? { clientSecret: session.client_secret } : { url: session.url });
 }

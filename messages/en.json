@@ -432,13 +432,22 @@
     "errorAmount": "Enter an amount of at least $1.",
     "errorGeneric": "Something went wrong. Please try again.",
     "howUsed": "Hope for the Nations is a registered 501(c)(3) nonprofit, so your gift is tax-deductible as allowed by law. Every gift goes to jornadas, School of Hope scholarships and relief.",
-    "howUsedLink": "See our financials"
+    "howUsedLink": "See our financials",
+    "changeGift": "Change gift",
+    "checkoutOnce": "{amount} one-time gift",
+    "checkoutMonthly": "{amount} monthly gift",
+    "checkoutSponsorship": "{amount}/month student sponsorship",
+    "checkoutTo": "to {designation}",
+    "secureNote": "Payments are processed securely by Stripe. Your card details never touch our servers."
   },
   "donateThankYou": {
     "eyebrow": "Thank you",
     "title": "Your gift is on its way to work.",
     "body": "A receipt has been sent to your email. Thank you for standing with the communities we serve.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "pendingTitle": "We couldn't confirm your gift yet",
+    "pendingBody": "Your payment wasn't completed. No charge was made. You can try again whenever you're ready.",
+    "tryAgain": "Try again"
   },
   "contact": {
     "eyebrow": "We'd love to hear from you",
