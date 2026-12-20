@@ -25,6 +25,8 @@ Public site + admin dashboard for Hope For The Nations, built with Next.js, Supa
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API |
 | `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (use the test key while developing) |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe → Developers → API keys, the `pk_` key from the same mode as the secret key. Turns on the checkout embedded in /donate; without it donors go to Stripe's hosted page. |
+| `NEXT_PUBLIC_SITE_URL` | The public address of the site, e.g. `https://example.org` (no trailing slash). Used for Stripe return links and invite emails. |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → your endpoint's signing secret (or `stripe listen` output locally) |
 | `RESEND_API_KEY` | Resend → API Keys |
 | `GOOGLE_SHEETS_WEBHOOK_URL`, `GOOGLE_SHEETS_SHARED_SECRET` | Set up per `apps-script/hftn-sync.gs`'s header comment |

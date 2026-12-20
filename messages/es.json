@@ -432,13 +432,22 @@
     "errorAmount": "Ingresa un monto de al menos $1.",
     "errorGeneric": "Algo salió mal. Por favor, inténtalo de nuevo.",
     "howUsed": "Hope for the Nations es una organización sin fines de lucro 501(c)(3) registrada, por lo que tu donación es deducible de impuestos según lo permita la ley. Cada donación se destina a jornadas, becas de School of Hope y ayuda en emergencias.",
-    "howUsedLink": "Ver nuestras finanzas"
+    "howUsedLink": "Ver nuestras finanzas",
+    "changeGift": "Cambiar donación",
+    "checkoutOnce": "Donación única de {amount}",
+    "checkoutMonthly": "Donación mensual de {amount}",
+    "checkoutSponsorship": "Apadrinamiento de {amount}/mes",
+    "checkoutTo": "para {designation}",
+    "secureNote": "Los pagos se procesan de forma segura con Stripe. Los datos de tu tarjeta nunca pasan por nuestros servidores."
   },
   "donateThankYou": {
     "eyebrow": "Gracias",
     "title": "Tu donación ya está en camino a hacer el bien.",
     "body": "Se ha enviado un recibo a tu correo electrónico. Gracias por acompañar a las comunidades que servimos.",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "pendingTitle": "Aún no pudimos confirmar tu donación",
+    "pendingBody": "Tu pago no se completó y no se hizo ningún cargo. Puedes intentarlo de nuevo cuando quieras.",
+    "tryAgain": "Intentar de nuevo"
   },
   "contact": {
     "eyebrow": "Nos encantaría saber de ti",
