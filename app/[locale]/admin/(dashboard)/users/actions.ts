@@ -6,6 +6,7 @@ import { describeDbError, failure, success, type ActionResult } from "@/lib/acti
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { ProfileRole } from "@/lib/types";
+import { getSiteUrl } from "@/lib/site-url";
 
 function revalidateUsers() {
   revalidatePath("/en/admin/users");
@@ -32,7 +33,7 @@ export async function inviteUser(formData: FormData): Promise<ActionResult> {
   if (!(await isCurrentUserAdmin())) return failure(t("noPermission"));
 
   const locale = await getLocale();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010";
+  const siteUrl = getSiteUrl();
   const supabase = createAdminClient();
   // The email's button lands on the "choose your password" screen.
   const { error } = await supabase.auth.admin.inviteUserByEmail(email, {
