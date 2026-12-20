@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { getSiteUrl } from "@/lib/site-url";
 import type { DonationKind } from "@/lib/types";
 
 function sponsorshipCancelAt(): number {
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid donation type." }, { status: 400 });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3010";
+  const siteUrl = getSiteUrl(request.url);
   const productName = programName ? `Donation — ${programName}` : "Donation — wherever needed most";
   const metadata: Record<string, string> = {
     kind,
