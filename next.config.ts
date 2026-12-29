@@ -9,19 +9,28 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
 
 const supabaseOrigin = supabaseHostname ? `https://${supabaseHostname}` : "";
 
+// Stripe's embedded checkout on /donate (Stripe.js, Checkout and Link), per
+// https://docs.stripe.com/security/guide#content-security-policy
+const STRIPE = {
+  script: "https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com",
+  frame: "https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://link.com https://*.link.com",
+  connect: "https://api.stripe.com https://checkout.stripe.com https://link.com https://*.link.com",
+  img: "https://*.stripe.com https://*.link.com",
+};
+
 // Applied in production only: local dev (Turbopack HMR, Fast Refresh) needs
 // 'unsafe-eval' and websocket connections that would otherwise have to be
 // carved out here, so it's simpler and safer to just not run a CSP in dev.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${STRIPE.script}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${supabaseOrigin} https://i.ytimg.com https://i.vimeocdn.com`,
+  `img-src 'self' data: ${supabaseOrigin} https://i.ytimg.com https://i.vimeocdn.com ${STRIPE.img}`,
   // Videos: files from the media library, or a YouTube player once a visitor presses play.
   `media-src 'self' ${supabaseOrigin}`,
-  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+  `frame-src https://www.youtube-nocookie.com https://player.vimeo.com ${STRIPE.frame}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabaseOrigin}`,
+  `connect-src 'self' ${supabaseOrigin} ${STRIPE.connect}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

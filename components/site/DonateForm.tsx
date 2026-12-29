@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { loadStripe } from "@stripe/stripe-js";
+import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
@@ -12,6 +14,21 @@ import type { DonationKind, Program } from "@/lib/types";
 
 const TIER_AMOUNTS = [2500, 6000, 15000] as const;
 const SPONSORSHIP_CENTS = 15000;
+
+// Loaded once, outside render, as Stripe recommends. Without a publishable key
+// the form falls back to sending donors to Stripe's hosted checkout page.
+const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
+
+type ActiveCheckout = { clientSecret: string; kind: DonationKind; amountCents: number; designation: string };
+
+function formatGift(cents: number, locale: string): string {
+  return (cents / 100).toLocaleString(locale === "es" ? "es-US" : "en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+  });
+}
 
 function DesignationPill({
   selected,
@@ -59,6 +76,7 @@ export function DonateForm({ programs }: { programs: Program[] }) {
   // Which button was pressed, so only that one shows the spinner.
   const [submitting, setSubmitting] = useState<DonationKind | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [checkout, setCheckout] = useState<ActiveCheckout | null>(null);
 
   const selectedProgram = programId ? designationPrograms.find((p) => p.id === programId) : null;
   const isSchoolOfHope = selectedProgram?.category === "flagship";
@@ -85,6 +103,7 @@ export function DonateForm({ programs }: { programs: Program[] }) {
           programId,
           programName: selectedProgram?.name ?? null,
           locale,
+          embedded: stripePromise !== null,
         }),
       });
       const data = await res.json();
@@ -95,7 +114,17 @@ export function DonateForm({ programs }: { programs: Program[] }) {
         setSubmitting(null);
         return;
       }
-      // The button keeps its spinner until the browser actually leaves the page.
+      if (data.clientSecret) {
+        setCheckout({
+          clientSecret: data.clientSecret,
+          kind,
+          amountCents: finalAmountCents,
+          designation: selectedProgram?.name ?? t("whereverNeeded"),
+        });
+        setSubmitting(null);
+        return;
+      }
+      // Hosted fallback: the button keeps its spinner until the browser leaves the page.
       toast.info(tFeedback("donateRedirect"));
       window.location.href = data.url;
     } catch {
@@ -104,6 +133,36 @@ export function DonateForm({ programs }: { programs: Program[] }) {
       toast.error(message);
       setSubmitting(null);
     }
+  }
+
+  if (checkout && stripePromise) {
+    const amount = formatGift(checkout.amountCents, locale);
+    const summaryKey =
+      checkout.kind === "one_time" ? "checkoutOnce" : checkout.kind === "monthly" ? "checkoutMonthly" : "checkoutSponsorship";
+    return (
+      <div>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-sky-soft px-5 py-4">
+          <p className="text-[15px] font-bold text-royal">
+            {t(summaryKey, { amount })}{" "}
+            <span className="font-normal text-muted">{t("checkoutTo", { designation: checkout.designation })}</span>
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setCheckout(null)}>
+            {t("changeGift")}
+          </Button>
+        </div>
+        {/* Stripe renders the payment form in its own secure frame; card details go straight to Stripe. */}
+        <div className="overflow-hidden rounded-2xl border border-border bg-white">
+          <EmbeddedCheckoutProvider
+            key={checkout.clientSecret}
+            stripe={stripePromise}
+            options={{ clientSecret: checkout.clientSecret }}
+          >
+            <EmbeddedCheckout />
+          </EmbeddedCheckoutProvider>
+        </div>
+        <p className="mt-3 text-[13px] text-label">{t("secureNote")}</p>
+      </div>
+    );
   }
 
   return (
