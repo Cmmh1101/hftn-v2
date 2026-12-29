@@ -37,6 +37,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     {
       label: tGroups("engagement"),
       items: [
+        { href: "/admin/analytics", label: t("analytics") },
         { href: "/admin/events", label: t("events") },
         { href: "/admin/donations", label: t("donations") },
         { href: "/admin/subscribers", label: t("subscribers") },

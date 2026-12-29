@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/Field";
 import { Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
+import { trackEvent } from "@/lib/analytics";
 import { subscribeNewsletter, type NewsletterFormState } from "@/app/[locale]/(public)/actions";
 
 const initialState: NewsletterFormState = { status: "idle" };
@@ -22,6 +23,7 @@ export function NewsletterForm({ variant = "stacked", labelledBy }: { variant?: 
   useEffect(() => {
     if (state.status === "success" && state.message) toast.success(state.message);
     if (state.status === "error" && state.message) toast.error(state.message);
+    if (state.status === "success") trackEvent("newsletter_signup");
   }, [state, toast]);
 
   if (state.status === "success") {

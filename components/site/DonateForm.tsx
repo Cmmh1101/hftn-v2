@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
 import { Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
+import { getGaVisit, trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { DonationKind, Program } from "@/lib/types";
 
@@ -75,11 +76,19 @@ export function DonateForm({ programs }: { programs: Program[] }) {
       return;
     }
     setSubmitting(kind);
+    const value = finalAmountCents / 100;
+    trackEvent("begin_checkout", {
+      currency: "USD",
+      value,
+      items: [{ item_name: selectedProgram?.name ?? "Wherever needed most", item_category: kind, price: value, quantity: 1 }],
+    });
     try {
+      const gaVisit = await getGaVisit();
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          gaVisit,
           amountCents: finalAmountCents,
           kind,
           programId,

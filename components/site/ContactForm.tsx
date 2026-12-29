@@ -6,6 +6,7 @@ import { Input, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
+import { trackEvent } from "@/lib/analytics";
 import { submitContact, type ContactFormState } from "@/app/[locale]/(public)/contact/actions";
 
 const initialState: ContactFormState = { status: "idle" };
@@ -24,7 +25,10 @@ export function ContactForm({ topic, messagePlaceholder }: { topic?: "volunteer"
   useEffect(() => {
     if (state.status === "success" && state.message) toast.success(state.message);
     if (state.status === "error" && state.message) toast.error(state.message);
-  }, [state, toast]);
+    if (state.status === "success") {
+      trackEvent(topic === "volunteer" ? "volunteer_inquiry" : topic === "partner" ? "partner_inquiry" : "contact_message");
+    }
+  }, [state, toast, topic]);
 
   if (state.status === "success") {
     return <p className="text-base leading-relaxed lg:text-[17px] text-muted">{state.message}</p>;

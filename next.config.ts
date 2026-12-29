@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { allowGoogleAnalytics } from "./lib/analytics-csp";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -33,7 +34,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: CSP }] : []),
+  ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: allowGoogleAnalytics(CSP) }] : []),
 ];
 
 const nextConfig: NextConfig = {
