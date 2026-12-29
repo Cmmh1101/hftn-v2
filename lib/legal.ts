@@ -1,6 +1,6 @@
 // Privacy Policy and Terms of Use text, in English and Spanish.
 // Written to match what this site actually does (Supabase, Stripe, Resend,
-// Google Sheets sync, YouTube/Vimeo embeds, no analytics or ad trackers).
+// Google Sheets sync, Google Analytics, YouTube/Vimeo embeds, no ad trackers).
 // Review with counsel before relying on it, and update LEGAL_UPDATED
 // whenever the text changes.
 
@@ -25,6 +25,7 @@ export function privacySections(locale: Locale, email: string): LegalSection[] {
           "Boletín: tu correo electrónico, si decides suscribirte.",
           "Donaciones: tu nombre, correo electrónico, el monto, el tipo de donación y el programa que elijas. Los pagos los procesa Stripe; nunca vemos ni guardamos los datos de tu tarjeta.",
           "Datos técnicos: como cualquier sitio web, nuestro proveedor de hosting registra datos básicos como la dirección IP y el navegador, para mantener el sitio seguro y evitar abusos.",
+          "Estadísticas de uso: con Google Analytics medimos las páginas visitadas, el sitio o la campaña desde donde llegaste, el tipo de dispositivo, tu ubicación aproximada y si completaste una donación o un formulario, incluido el monto y el programa. No enviamos a Google Analytics tu nombre, correo electrónico ni datos de pago.",
         ],
       },
       {
@@ -37,14 +38,15 @@ export function privacySections(locale: Locale, email: string): LegalSection[] {
       {
         heading: "Servicios que usamos",
         paragraphs: [
-          "Compartimos solo lo necesario con proveedores que nos ayudan a operar el sitio: Supabase (base de datos), Stripe (pagos), Resend (correos electrónicos), Google (una hoja de cálculo interna con donaciones y mensajes) y Netlify (hosting). Cada uno trata tus datos según su propia política de privacidad.",
+          "Compartimos solo lo necesario con proveedores que nos ayudan a operar el sitio: Supabase (base de datos), Stripe (pagos), Resend (correos electrónicos), Google (una hoja de cálculo interna con donaciones y mensajes, y Google Analytics para las estadísticas del sitio) y Netlify (hosting). Cada uno trata tus datos según su propia política de privacidad.",
           "Los videos de YouTube o Vimeo solo se cargan cuando presionas reproducir; a partir de ese momento se aplican las políticas de esos servicios.",
         ],
       },
       {
         heading: "Cookies",
         paragraphs: [
-          "Este sitio no usa cookies de publicidad ni de analítica. Solo usamos las cookies necesarias para que funcione, por ejemplo para mantener la sesión del personal en el panel de administración.",
+          "Este sitio no usa cookies de publicidad. Usamos las cookies necesarias para que funcione, por ejemplo para mantener la sesión del personal en el panel de administración, y cookies de Google Analytics para entender cómo se usa el sitio. Las cookies de Google Analytics no se usan para visitantes del Espacio Económico Europeo, el Reino Unido ni Suiza.",
+          "Puedes evitar Google Analytics bloqueando las cookies en tu navegador o con el complemento de inhabilitación de Google: https://tools.google.com/dlpage/gaoptout",
         ],
       },
       {
@@ -84,6 +86,7 @@ export function privacySections(locale: Locale, email: string): LegalSection[] {
         "Newsletter: your email address, if you choose to subscribe.",
         "Donations: your name, email address, the amount, the type of gift and the program you choose. Payments are processed by Stripe; we never see or store your card details.",
         "Technical data: like any website, our hosting provider logs basic data such as IP address and browser type, to keep the site secure and prevent abuse.",
+        "Usage statistics: with Google Analytics we measure the pages visited, the site or campaign you came from, your type of device, your approximate location, and whether you completed a donation or a form, including the amount and program. We do not send Google Analytics your name, email address or payment details.",
       ],
     },
     {
@@ -96,14 +99,15 @@ export function privacySections(locale: Locale, email: string): LegalSection[] {
     {
       heading: "Services we use",
       paragraphs: [
-        "We share only what is needed with providers that help us run the site: Supabase (database), Stripe (payments), Resend (email), Google (an internal spreadsheet of donations and messages) and Netlify (hosting). Each handles your data under its own privacy policy.",
+        "We share only what is needed with providers that help us run the site: Supabase (database), Stripe (payments), Resend (email), Google (an internal spreadsheet of donations and messages, and Google Analytics for site statistics) and Netlify (hosting). Each handles your data under its own privacy policy.",
         "YouTube or Vimeo videos load only when you press play; from then on, those services' policies apply.",
       ],
     },
     {
       heading: "Cookies",
       paragraphs: [
-        "This site does not use advertising or analytics cookies. We only use the cookies the site needs to work, such as keeping staff signed in to the admin panel.",
+        "This site does not use advertising cookies. We use the cookies the site needs to work, such as keeping staff signed in to the admin panel, and Google Analytics cookies to understand how the site is used. Google Analytics cookies are not used for visitors in the European Economic Area, the United Kingdom or Switzerland.",
+        "You can avoid Google Analytics by blocking cookies in your browser or with Google's opt-out add-on: https://tools.google.com/dlpage/gaoptout",
       ],
     },
     {

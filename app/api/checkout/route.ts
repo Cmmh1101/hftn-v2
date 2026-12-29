@@ -10,6 +10,14 @@ function sponsorshipCancelAt(): number {
   return Math.floor(new Date(year, 11, 31, 23, 59, 59).getTime() / 1000);
 }
 
+/** Anonymous Google Analytics ids sent by the donate form; anything unexpected is dropped. */
+function gaMetadata(visit: unknown): Record<string, string> {
+  const { clientId, sessionId } = (visit ?? {}) as { clientId?: unknown; sessionId?: unknown };
+  if (typeof clientId !== "string" || !/^[\w.-]{1,64}$/.test(clientId)) return {};
+  if (typeof sessionId !== "string" || !/^\d{1,20}$/.test(sessionId)) return {};
+  return { ga_client_id: clientId, ga_session_id: sessionId };
+}
+
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? request.headers.get("x-real-ip") ?? "unknown";
   const allowed = await checkRateLimit(`checkout:${ip}`, 10, 60);
@@ -40,6 +48,7 @@ export async function POST(request: Request) {
     kind,
     program_id: programId ?? "",
     program_name: programName ?? "",
+    ...gaMetadata(body.gaVisit),
   };
 
   const session = await getStripe().checkout.sessions.create({

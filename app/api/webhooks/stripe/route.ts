@@ -4,6 +4,7 @@ import { getStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendDonationReceipt } from "@/lib/resend";
 import { syncToSheet } from "@/lib/sheets";
+import { sendPurchaseToGa } from "@/lib/ga-purchase";
 import type { DonationKind } from "@/lib/types";
 
 async function recordDonation(params: {
@@ -81,6 +82,23 @@ export async function POST(request: Request) {
       paymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : null,
       subscriptionId: typeof session.subscription === "string" ? session.subscription : null,
     });
+
+    // First gifts only: a monthly renewal isn't a visit. Test-mode payments stay out of the reports.
+    if (event.livemode) {
+      try {
+        await sendPurchaseToGa({
+          transactionId: session.id,
+          amountCents: session.amount_total ?? 0,
+          kind,
+          programName,
+          clientId: metadata.ga_client_id,
+          sessionId: metadata.ga_session_id,
+        });
+      } catch (error) {
+        // Never fail the webhook over analytics: Stripe would retry and record the gift twice.
+        console.error("Could not report donation to Google Analytics:", error);
+      }
+    }
   }
 
   if (event.type === "invoice.paid") {

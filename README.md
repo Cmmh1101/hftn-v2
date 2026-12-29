@@ -30,6 +30,19 @@ Public site + admin dashboard for Hope For The Nations, built with Next.js, Supa
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → your endpoint's signing secret (or `stripe listen` output locally) |
 | `RESEND_API_KEY` | Resend → API Keys |
 | `GOOGLE_SHEETS_WEBHOOK_URL`, `GOOGLE_SHEETS_SHARED_SECRET` | Set up per `apps-script/hftn-sync.gs`'s header comment |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `GA4_API_SECRET`, `GA4_PROPERTY_ID`, `GA4_CLIENT_EMAIL`, `GA4_PRIVATE_KEY` | See [Google Analytics](#google-analytics) |
+
+## Google Analytics
+
+The public pages send visits to GA4, and `/admin/analytics` reads the reports back. In [Google Analytics](https://analytics.google.com) → Admin:
+
+1. **Data streams → your web stream**: copy the measurement ID (`G-…`) to `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Leave Enhanced measurement on; it counts every page after the first.
+2. **Same stream → Measurement Protocol API secrets → Create**: copy the value to `GA4_API_SECRET`. The Stripe webhook uses it to report completed gifts.
+3. **Property details**: copy the property ID (digits only) to `GA4_PROPERTY_ID`.
+4. In [Google Cloud](https://console.cloud.google.com), pick or create a project, enable the **Google Analytics Data API**, create a **service account** (no roles needed) and add a JSON key. From that file copy `client_email` to `GA4_CLIENT_EMAIL` and `private_key` to `GA4_PRIVATE_KEY`.
+5. Back in Analytics, **Property access management → +**: add the service account's email as a **Viewer**.
+
+Set all five on Netlify and redeploy (`NEXT_PUBLIC_` values are baked in at build time). Localhost, Netlify previews, the admin and Stripe test payments are never counted.
 
 ## Testing the money paths locally
 
